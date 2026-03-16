@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoodSpace | Luxury Furniture & Interiors</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:Poppins,sans-serif;
+  background:#0c0705;
+  color:#fff;
+  margin:0;
+}
+
+/* GOLD STYLE */
+.gold{
+  color:#d4af37;
+  text-shadow:0 0 12px rgba(212,175,55,.25);
+}
+
+/* HERO BACKGROUND */
+.bg-lux{
+  background:linear-gradient(135deg,#1a120d,#0c0705);
+}
+
+/* IMAGE HOVER */
+.hover-zoom{
+  transition:transform .7s ease, filter .7s ease;
+}
+.hover-zoom:hover{
+  transform:scale(1.08);
+  filter:brightness(1.1);
+}
+
+/* FADE ANIMATION */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* LOADER */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#0c0705;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+/* FULLSCREEN */
+#fullscreen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+#fullscreen img{
+  max-width:90%;
+  max-height:90%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOADER ================= -->
+<div id="loader">
+  <h1 class="text-5xl gold animate-pulse">WoodSpace</h1>
+</div>
+
+<!-- ================= WHATSAPP ================= -->
+<a href="https://wa.me/919876543210"
+class="fixed bottom-8 right-8 bg-green-600 px-6 py-4 rounded-full z-50">
+Chat Now
+</a>
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed top-0 w-full bg-black/70 backdrop-blur border-b border-yellow-700/20 z-50">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-5">
+<h1 class="text-3xl gold font-bold">WoodSpace</h1>
+
+<nav class="hidden md:flex gap-10">
+<a href="#home">Home</a>
+<a href="#collections">Collections</a>
+<a href="#projects">Projects</a>
+<a href="#consult">Consult</a>
+</nav>
+
+</div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="min-h-screen pt-32 bg-lux">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 px-6 items-center">
+
+<div class="fade">
+<h2 class="text-6xl gold font-bold">Luxury Furniture Experience</h2>
+<p class="mt-6 text-gray-300">
+Premium interiors & bulk furniture manufacturing for homes,
+hotels and corporate spaces.
+</p>
+</div>
+
+<img class="rounded-3xl hover-zoom fade"
+src="https://cdn.decorilla.com/online-decorating/wp-content/uploads/2023/11/Living-room-with-gold-accents-and-furniture-with-a-view.jpg">
+
+</div>
+</section>
+
+<!-- ================= COLLECTIONS ================= -->
+<section id="collections" class="py-24 bg-[#140e0a] text-center">
+<h3 class="text-5xl gold mb-12 fade">Signature Collections</h3>
+
+<div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 px-6">
+
+<img class="rounded-2xl hover-zoom fade"
+src="https://modeneseinteriors.com/uploads/2020/06/1-luxury-italian-3-seater-sofa-handmade-deluxe-collection-double-side-carved-artisanal-classical-manufacturing-scaled.jpg">
+
+<img class="rounded-2xl hover-zoom fade"
+src="https://media.architecturaldigest.com/photos/67bcc8747dfc89b75d51a6ab/16:9/w_2048,h_1152,c_limit/Kishani%20Perera_Point%20Dume%20Project_Photographer%20Anthony%20Barcelo.jpg">
+
+<img class="rounded-2xl hover-zoom fade"
+src="https://thumbs.dreamstime.com/b/luxurious-dark-wood-executive-office-interior-design-362879091.jpg">
+
+</div>
+</section>
+
+<!-- ================= PROJECT GALLERY ================= -->
+<section id="projects" class="py-24 text-center">
+<h3 class="text-5xl gold mb-12 fade">Luxury Projects</h3>
+
+<div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 px-6">
+
+<img onclick="openFull(this.src)" class="rounded-2xl hover-zoom fade"
+src="https://artdigest.co/cdn/shop/articles/Cover_6_1_1280x.jpg">
+
+<img onclick="openFull(this.src)" class="rounded-2xl hover-zoom fade"
+src="https://ahouseinthehills.com/wp-content/uploads/2025/01/Dark-Office-Ideas-for-a-Stylish-Moody-Workspace-.jpg">
+
+<img onclick="openFull(this.src)" class="rounded-2xl hover-zoom fade"
+src="https://media.designcafe.com/wp-content/uploads/2024/01/24175330/essence-of-modern-luxury-bedroom-design.jpg">
+
+<img onclick="openFull(this.src)" class="rounded-2xl hover-zoom fade"
+src="https://www.fvfurniture.com/cdn/shop/files/NOVA_114961_1000x.webp">
+
+</div>
+</section>
+
+<!-- FULLSCREEN VIEW -->
+<div id="fullscreen" onclick="this.style.display='none'">
+<img id="fullImg">
+</div>
+
+<!-- ================= CONSULT ================= -->
+<section id="consult" class="py-24 bg-[#140e0a] text-center">
+<h3 class="text-5xl gold mb-10 fade">Book Consultation</h3>
+
+<input id="name" placeholder="Your Name"
+class="p-4 text-black rounded mb-4 w-72"><br>
+
+<input id="phone" placeholder="Phone"
+class="p-4 text-black rounded mb-6 w-72"><br>
+
+<button onclick="sendLead()"
+class="bg-yellow-600 px-10 py-4 rounded-xl">
+Send Inquiry
+</button>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="py-12 text-center border-t border-yellow-700/20">
+© 2026 WoodSpace — Luxury Furniture Jaipur
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+
+// Loader
+window.onload=()=>{setTimeout(()=>loader.style.display="none",1000)}
+
+// Fade animation
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add('show')}
+})
+});
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+// Fullscreen
+function openFull(src){
+fullscreen.style.display="flex";
+fullImg.src=src;
+}
+
+// WhatsApp Lead
+function sendLead(){
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let msg=`Hello WoodSpace, Name:${name}, Phone:${phone}`;
+window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`);
+}
+
+</script>
+
+</body>
+</html>
